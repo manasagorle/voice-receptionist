@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+*.env
+!.env.example
+.DS_Store
+evaluation/results/*.md
+!evaluation/results/.gitkeep
+*.log
+eval_output.txt
+raw_doctors.json

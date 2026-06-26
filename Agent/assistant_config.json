@@ -1,0 +1,41 @@
+{
+  "name": "Sakra World Hospital Receptionist",
+
+  "model": {
+    "provider": "anthropic",
+    "model": "claude-sonnet-4-6",
+    "temperature": 0.3,
+    "_comment_model": "Low temperature (0.3, not default ~0.7) because this is a transactional task -- we want consistent tool-calling behavior and consistent department-mapping decisions across calls, not creative variation. A receptionist should make the same call every time given the same facts."
+  },
+
+  "voice": {
+    "provider": "11labs",
+    "voiceId": "REPLACE_WITH_CHOSEN_VOICE_ID",
+    "_comment_voice": "Pick a warm, neutral Indian-English-friendly voice from the Vapi voice library (e.g. an 11labs voice tagged for Indian English) so the accent matches caller expectations for a Bangalore hospital. Test a few in the Vapi dashboard's voice picker before locking one in."
+  },
+
+  "transcriber": {
+    "provider": "deepgram",
+    "model": "nova-2",
+    "language": "en",
+    "_comment_transcriber": "Deepgram nova-2 chosen over Whisper-based options for lower streaming latency (Deepgram streams partial transcripts continuously, which is what lets Vapi's turn-detection fire quickly instead of waiting for an end-of-utterance signal). This is the single biggest lever on perceived responsiveness in a voice agent -- see README latency section."
+  },
+
+  "firstMessage": "Thank you for calling Sakra World Hospital, this is the appointments desk. How can I help you today?",
+
+  "endCallMessage": "Thank you for calling Sakra World Hospital. Take care.",
+
+  "serverUrl": "BACKEND_URL_PLACEHOLDER/api/vapi/webhook",
+  "_comment_serverUrl": "Vapi posts end-of-call-report events (transcript + tool call trace) here so the backend's call_logs table is populated -- this is what feeds independent verification in the eval harness's conversational layer.",
+
+  "silenceTimeoutSeconds": 20,
+  "maxDurationSeconds": 600,
+  "backgroundSound": "off",
+
+  "startSpeakingPlan": {
+    "waitSeconds": 0.4,
+    "_comment": "Default Vapi turn-taking waits ~0.8-1s before treating a pause as end-of-turn. We tighten this to 0.4s because a phone receptionist conversation has short, fast turns ('Tuesday.' / 'Morning or afternoon?') and a longer wait reads as the agent being slow or distracted. Risk: more interruptions on callers who pause mid-sentence -- monitor false-interrupt rate via the eval harness's turn-count metric and loosen if it's a problem in practice."
+  },
+
+  "_comment_tools": "Tool function schemas live in tools.json, attached separately via the deploy script (Vapi's API expects tools to be created/referenced, not embedded inline in this same payload in all API versions)."
+}

@@ -1,0 +1,262 @@
+{
+  "clinic": {
+    "name": "Sakra World Hospital",
+    "address": "SY NO 52/2 & 52/3, Devarabeesanahalli, Varthur Hobli, Bangalore - 560103",
+    "phone_primary": "080 4969 4969",
+    "phone_tollfree": "1800 202 4969",
+    "phone_emergency": "080 4962 4962",
+    "source_url": "https://www.sakraworldhospital.com/doctors",
+    "notes": "Real multispecialty hospital in Bangalore, India. Doctor names, titles, and departments are scraped from the public doctors directory via scraper/scrape_doctors.py. The hospital's actual booking system (patient.sakraworldhospital.com) is a third-party JS SPA backed by a private API we do not have access to and should not reverse-engineer for a live demo. We therefore built our own scheduling backend with realistic OPD slot conventions (see backend/app/seed.py) rather than depending on or spoofing their live booking system. Doctor identities, designations, and department mappings are real and sourced; only the slot calendar is synthetic-but-realistic."
+  },
+  "departments_supported": [
+    "Cardiology",
+    "Orthopaedics",
+    "Pulmonology",
+    "Gastroenterology",
+    "ENT and Head Neck Surgery",
+    "Internal Medicine",
+    "Dentistry",
+    "Neurosurgery"
+  ],
+  "doctors": [
+    {
+      "name": "Dr. Adil Sadiq",
+      "title": "Director and Head - Cardio Thoracic & Vascular Surgery (CTVS)",
+      "department": "Cardiology",
+      "sub_specialty": "Cardiothoracic & Vascular Surgery",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-adil-sadiq-institute-of-cardiac-sciences",
+      "schedule_override": {
+        "consult_duration_minutes": 20,
+        "working_days": [
+          0,
+          2,
+          4
+        ],
+        "opd_start": "10:00",
+        "opd_end": "13:00"
+      }
+    },
+    {
+      "name": "Dr. Bharatraj Banavalikar",
+      "title": "Visiting Consultant - Cardiology (Electrophysiology)",
+      "department": "Cardiology",
+      "sub_specialty": "Electrophysiology",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-bharatraj-banavalikar-institute-of-cardiac-sciences",
+      "schedule_override": {
+        "consult_duration_minutes": 20,
+        "working_days": [
+          1,
+          3
+        ],
+        "opd_start": "16:00",
+        "opd_end": "19:00"
+      }
+    },
+    {
+      "name": "Dr. Deepak Gowda",
+      "title": "Consultant - Cardio Thoracic & Vascular Surgery",
+      "department": "Cardiology",
+      "sub_specialty": "Cardiothoracic & Vascular Surgery",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-deepak-gowda-cardio-thoracic--vascular-surgery",
+      "schedule_override": null
+    },
+    {
+      "name": "Dr. Chandrashekar P",
+      "title": "Director - Orthopaedics",
+      "department": "Orthopaedics",
+      "sub_specialty": "General Orthopaedics",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-chandrashekar-p-orthopaedics",
+      "schedule_override": {
+        "consult_duration_minutes": 20,
+        "working_days": [
+          0,
+          2,
+          4
+        ],
+        "opd_start": "10:00",
+        "opd_end": "13:00"
+      }
+    },
+    {
+      "name": "Dr. Banarji B.H",
+      "title": "Senior Consultant - Orthopedics",
+      "department": "Orthopaedics",
+      "sub_specialty": "Shoulder Conditions",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-banarji-bh-orthopaedics",
+      "schedule_override": {
+        "consult_duration_minutes": 15,
+        "working_days": [
+          1,
+          3,
+          5
+        ],
+        "opd_start": "09:30",
+        "opd_end": "13:30"
+      }
+    },
+    {
+      "name": "Dr. Adarsh Babu K",
+      "title": "Associate Consultant - Orthopedics",
+      "department": "Orthopaedics",
+      "sub_specialty": "General Orthopaedics",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-adarsh-babu-k-orthopaedics",
+      "schedule_override": {
+        "consult_duration_minutes": 15,
+        "working_days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "opd_start": "09:00",
+        "opd_end": "14:00"
+      }
+    },
+    {
+      "name": "Dr. Ajay Handa",
+      "title": "Senior Consultant- Pulmonology & Critical Care Medicine",
+      "department": "Pulmonology",
+      "sub_specialty": "Pulmonology & Critical Care",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-ajay-handa-respiratory-medicine",
+      "schedule_override": {
+        "consult_duration_minutes": 15,
+        "working_days": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "opd_start": "09:30",
+        "opd_end": "13:00",
+        "opd_start_evening": "17:00",
+        "opd_end_evening": "19:00"
+      }
+    },
+    {
+      "name": "Dr. Arjunsa H Satapute",
+      "title": "Consultant - Pulmonology",
+      "department": "Pulmonology",
+      "sub_specialty": "General Pulmonology",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-arjunsa-satapute-department-of-respiratory-medicine",
+      "schedule_override": null
+    },
+    {
+      "name": "Dr. Akshay Deshpande",
+      "title": "Consultant - Gastroenterology & Hepatology",
+      "department": "Gastroenterology",
+      "sub_specialty": "Gastroenterology & Hepatology",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-akshay-deshpande-gastroenterology--hepatology",
+      "schedule_override": {
+        "consult_duration_minutes": 15,
+        "working_days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "opd_start": "09:30",
+        "opd_end": "13:30"
+      }
+    },
+    {
+      "name": "Dr. Amruthesh T.M",
+      "title": "Senior Consultant - Gastroenterology & Hepatology",
+      "department": "Gastroenterology",
+      "sub_specialty": "Gastroenterology & Hepatology",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-amruthesh-tm-gastro-specialist-in-bangalore",
+      "schedule_override": {
+        "consult_duration_minutes": 20,
+        "working_days": [
+          0,
+          2,
+          4
+        ],
+        "opd_start": "10:00",
+        "opd_end": "13:00"
+      }
+    },
+    {
+      "name": "Dr. Dali Chandran",
+      "title": "Consultant \u2013 Ear, Nose & Throat (ENT), Allergologist, and Vertigo Specialist",
+      "department": "ENT and Head Neck Surgery",
+      "sub_specialty": "ENT & Allergy",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-dali-chandran-ent-and-head-neck",
+      "schedule_override": {
+        "consult_duration_minutes": 15,
+        "working_days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "opd_start": "09:00",
+        "opd_end": "13:00"
+      }
+    },
+    {
+      "name": "Dr. Botlagunta Bhargavi",
+      "title": "Associate Consultant - Internal Medicine",
+      "department": "Internal Medicine",
+      "sub_specialty": "General Internal Medicine",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/botlagunta-bhargavi",
+      "schedule_override": {
+        "consult_duration_minutes": 15,
+        "working_days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "opd_start": "09:00",
+        "opd_end": "14:00"
+      }
+    },
+    {
+      "name": "Dr. Balasubramanya K.V",
+      "title": "Dentistry",
+      "department": "Dentistry",
+      "sub_specialty": "General Dentistry",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-balasubramanya-kv-dentistry",
+      "schedule_override": {
+        "consult_duration_minutes": 20,
+        "working_days": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "opd_start": "10:00",
+        "opd_end": "13:00",
+        "opd_start_evening": "17:00",
+        "opd_end_evening": "19:30"
+      }
+    },
+    {
+      "name": "Dr. Arjun Srivatsa",
+      "title": "Director & HOD - Institute of Brain and Spine",
+      "department": "Neurosurgery",
+      "sub_specialty": "Brain & Spine Surgery",
+      "source_profile": "https://www.sakraworldhospital.com/doctors/dr-arjun-srivatsa-neurology",
+      "schedule_override": {
+        "consult_duration_minutes": 20,
+        "working_days": [
+          1,
+          3
+        ],
+        "opd_start": "10:00",
+        "opd_end": "13:00"
+      }
+    }
+  ]
+}
