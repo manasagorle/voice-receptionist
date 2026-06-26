@@ -28,6 +28,7 @@ Call the number and say something like:
 ---
 
 ## Architecture
+<img width="2720" height="2320" alt="voice_receptionist_architecture" src="https://github.com/user-attachments/assets/7bf999c6-17a3-4c23-89e9-e4609c40c78f" />
 
 ```
 Caller (phone/browser)
