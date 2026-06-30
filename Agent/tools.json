@@ -1,0 +1,81 @@
+[
+  {
+    "type": "function",
+    "function": {
+      "name": "find_slots",
+      "description": "Search for available appointment slots by department or specific doctor, optionally filtered by date and time of day. Returns up to 5 open slots. Always call this before booking — never assume a slot exists.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "department": { "type": "string", "description": "Department name, e.g. 'Cardiology', 'Orthopaedics'. Omit if doctor_name is given instead." },
+          "doctor_name": { "type": "string", "description": "Specific doctor's name if the caller asked for someone by name, or if you already know which doctor an existing appointment is with (e.g. during reschedule)." },
+          "date": { "type": "string", "description": "YYYY-MM-DD. Omit to search the next 14 days." },
+          "time_of_day": { "type": "string", "enum": ["morning", "afternoon", "evening"], "description": "Filter by part of day if the caller expressed a preference." }
+        }
+      }
+    },
+    "server": { "url": "BACKEND_URL_PLACEHOLDER/api/vapi-tools/find_slots" }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "book_appointment",
+      "description": "Books a specific slot for a patient. Call this only after the caller has explicitly agreed to a specific slot returned by find_slots, and you have their name and phone number.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "slot_id": { "type": "integer", "description": "The slot_id from a prior find_slots result." },
+          "patient_name": { "type": "string" },
+          "patient_phone": { "type": "string" },
+          "reason": { "type": "string", "description": "Brief reason for visit if the caller mentioned one, e.g. 'knee pain follow-up'." }
+        },
+        "required": ["slot_id", "patient_name", "patient_phone"]
+      }
+    },
+    "server": { "url": "BACKEND_URL_PLACEHOLDER/api/vapi-tools/book_appointment" }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "reschedule_appointment",
+      "description": "Moves an existing confirmed appointment to a new slot with the SAME doctor. Will fail if new_slot_id belongs to a different doctor — in that case, cancel and book fresh instead.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "confirmation_code": { "type": "string", "description": "The existing appointment's confirmation code, looked up via lookup_appointment if the caller doesn't have it handy." },
+          "new_slot_id": { "type": "integer", "description": "The new slot_id, from a find_slots call filtered to the same doctor." }
+        },
+        "required": ["confirmation_code", "new_slot_id"]
+      }
+    },
+    "server": { "url": "BACKEND_URL_PLACEHOLDER/api/vapi-tools/reschedule_appointment" }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "cancel_appointment",
+      "description": "Cancels an existing confirmed appointment. Confirm the doctor and time with the caller before calling this.",
+      "parameters": {
+        "type": "object",
+        "properties": { "confirmation_code": { "type": "string" } },
+        "required": ["confirmation_code"]
+      }
+    },
+    "server": { "url": "BACKEND_URL_PLACEHOLDER/api/vapi-tools/cancel_appointment" }
+  },
+  {
+    "type": "function",
+    "function": {
+      "name": "lookup_appointment",
+      "description": "Finds an existing appointment by confirmation code OR by patient phone number, when the caller wants to reschedule or cancel but doesn't have their confirmation code at hand.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "confirmation_code": { "type": "string" },
+          "patient_phone": { "type": "string" }
+        }
+      }
+    },
+    "server": { "url": "BACKEND_URL_PLACEHOLDER/api/vapi-tools/lookup_appointment" }
+  }
+]

@@ -4,7 +4,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import appointment, doctor, webhook
+from app.api import appointment, doctor, webhook, vapi_tools
 
 app = FastAPI(
     title="Sakra World Hospital — Voice Receptionist Backend",
@@ -40,8 +40,7 @@ async def unhandled_exception_handler(request: Request, exc: Exception):
 
 app.include_router(appointment.router, prefix="/api", tags=["appointments"])
 app.include_router(doctor.router, prefix="/api", tags=["doctors"])
-app.include_router(webhook.router, prefix="/api", tags=["webhooks"])
-
+app.include_router(vapi_tools.router, prefix="/api", tags=["vapi-tools"])
 
 @app.get("/")
 def root():
